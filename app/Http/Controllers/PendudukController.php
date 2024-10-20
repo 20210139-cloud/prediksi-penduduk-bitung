@@ -156,11 +156,11 @@ class PendudukController extends Controller
     public function import(Request $request) 
     {
         $request->validate([
-            'file' => 'required|mimes:xls,xlsx|file|min:10240', // 10240KB = 10MB
+            'file' => 'required|mimes:xls,xlsx', 
         ], [
             'file.required' => 'File wajib diunggah.',
             'file.mimes' => 'File harus berformat xls atau xlsx.',
-            'file.min' => 'Ukuran file minimal adalah 10MB.',
+            // 'file.min' => 'Ukuran file minimal adalah 20MB.',
         ]);
         
         Excel::import(new PendudukImport, $request->file('file'));
