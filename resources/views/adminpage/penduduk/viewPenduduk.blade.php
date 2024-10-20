@@ -5,20 +5,11 @@
     <main class="flex-grow w-full p-6">
         <div class="flex flex-col items-center justify-between xs:flex-row">
             <h1 class="pb-6 text-3xl text-black">{{ $titleTable }}</h1>
+
             {{-- Button Search Start--}}
-            <form id="search">
-                <div class="relative flex justify-between bg-white w-[95%] 
-                    xl:w-72 h-9 border-2 border-slate-800 outline-slate-900 rounded-xl px-3 py-1 hover:ring-1 hover:ring-slate-800">
-                    <input name="search"
-                        class="h-full w-[95%] bg-transparent placeholder:text-slate-900 focus:outline-none"
-                        type="search" placeholder="cari berdasarkan tahun" value="{{ old('search') }}">
-                    <button type="submit" class="absolute flex items-center right-1 group">
-                        <i
-                            class="text-sm fa-solid fa-magnifying-glass text-slate-900 group-hover:text-white group-hover:bg-slate-900 group-hover:rounded-lg p-1.5"></i>
-                    </button>
-                </div>
-            </form>
+            <x-searching-data></x-searching-data>
             {{-- Button Search End--}}
+            
         </div>
         <div class="w-full">
             <div class="flex flex-row items-center justify-between">
@@ -46,36 +37,21 @@
                         </div>
                     </a>
                 </div>
-                @if (session('success') || session('errors'))
-                <div x-data="{open: true}">
-                    <div x-show="open" class="flex flex-row items-center p-2 mr-4 bg-green-600/80 w-fit rounded-br-xl">
-                        <span class="mr-2 text-sm text-white sm:text-base">{{ session('success') }}</span>
-                        <button @click="open = false" class="text-black text-bold"><i class="mr-1 fa-solid fa-xmark text-md text-slate-100 hover:text-slate-700"></i></button>
-                    </div>
-                </div>
-                @endif
+
+                {{-- star success message --}}
+                <x-success-message></x-success-message>
+                {{-- end success message --}}
+
             </div>
             <div class="overflow-auto bg-white">
                 <table class="min-w-full leading-normal">
                     <thead>
                         <tr>
-                            {{-- @foreach ($columns as $colum) --}}
+                            @foreach ($columns as $colum)
                             <th class="px-5 py-3 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase bg-gray-100 border-b-2 border-gray-200">
-                                {{-- {{ $colum }} --}}Tahun
+                                {{ $colum }}
                             </th>
-                            <th class="px-5 py-3 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase bg-gray-100 border-b-2 border-gray-200">
-                                {{-- {{ $colum }} --}}Laki-Laki
-                            </th>
-                            <th class="px-5 py-3 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase bg-gray-100 border-b-2 border-gray-200">
-                                {{-- {{ $colum }} --}}Perempuan
-                            </th>
-                            <th class="px-5 py-3 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase bg-gray-100 border-b-2 border-gray-200">
-                                {{-- {{ $colum }} --}}Total
-                            </th>
-                            <th class="px-5 py-3 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase bg-gray-100 border-b-2 border-gray-200">
-                                {{-- {{ $colum }} --}}Created_at
-                            </th>
-                            {{-- @endforeach --}}
+                            @endforeach
                             <th class="px-5 py-3 text-xs font-semibold tracking-wider text-center text-gray-600 uppercase bg-gray-100 border-b-2 border-gray-200">
                                 Action
                             </th>

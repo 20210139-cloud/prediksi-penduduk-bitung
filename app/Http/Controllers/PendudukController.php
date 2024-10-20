@@ -144,11 +144,6 @@ class PendudukController extends Controller
     // Method untuk mengekspor data
     public function export() 
     {
-        $penduduk = Penduduk::count();
-        if($penduduk === 0){
-            // Jika tidak ada data, redirect kembali dengan alert
-            return redirect()->back()->with('error', 'Tidak ada data yang bisa diekspor');
-        }
         return Excel::download(new PendudukExport, 'data_penduduk.xlsx');
     }
 
