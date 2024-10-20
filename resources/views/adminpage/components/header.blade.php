@@ -2,7 +2,7 @@
 <header class="items-center hidden w-full px-6 py-2 bg-white sm:flex">
     <div class="w-1/2"></div>
     <div x-data="{ isOpen: false }" class="relative flex justify-end w-1/2">
-        <button @click="isOpen = !isOpen" class="z-10 w-12 h-12 overflow-hidden border-4 border-gray-400 rounded-full relative hover:border-gray-300 focus:border-gray-300 focus:outline-none">
+        <button @click="isOpen = !isOpen" class="relative z-10 w-12 h-12 overflow-hidden border-4 border-gray-400 rounded-full hover:border-gray-300 focus:border-gray-300 focus:outline-none">
             <img src="{{ asset('assets/img/profile.jpg') }}" alt="Profile Image">
         </button>
     
@@ -39,7 +39,8 @@
         <x-headerLink href="{{ route('admin.view') }}" :active="request()->is('/')"><i class="mr-3 fas fa-tachometer-alt"></i>Dashboard</x-headerLink>
         @if (auth()->user()->isAdmin())
         <x-headerLink href="{{ route('user.view') }}" :active="request()->is('user')"><i class="mr-3 fas fa-user"></i>User</x-headerLink>
+        <x-headerLink href="{{ route('penduduk.view') }}" :active="request()->is('penduduk')"><i class="mr-3 fas fa-users"></i>Penduduk</x-headerLink>
         @endif
-        <x-headerLink href="{{ route('user.view') }}" :active="request()->is('table')"><i class="mr-3 fas fa-table"></i>Table</x-headerLink>
+        {{-- <x-headerLink href="{{ route('user.view') }}" :active="request()->is('table')"><i class="mr-3 fas fa-table"></i>Blank</x-headerLink> --}}
     </nav>
 </header>

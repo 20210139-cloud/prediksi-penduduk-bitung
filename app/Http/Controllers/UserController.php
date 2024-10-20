@@ -10,20 +10,7 @@ use Illuminate\Support\Facades\Schema;
 
 class UserController extends Controller
 {
-
-    public function search(Request $request)
-    {
-        $query = $request->input('search');
-        
-        $users = User::where('name', 'LIKE', '%' . $query . '%')
-                    ->orWhere('email', 'LIKE', '%' . $query . '%')
-                    ->get();
-        
-        return response()->json($users); // Kembalikan data pengguna dalam format JSON
-    }
     
-    
-
     public function index(Request $request)
     {
         // Mendapatkan parameter pencarian jika ada
@@ -33,7 +20,7 @@ class UserController extends Controller
         $users = User::when($query, function ($queryBuilder) use ($query) {
             return $queryBuilder->where('name', 'LIKE', '%' . $query . '%')
                                 ->orWhere('email', 'LIKE', '%' . $query . '%');
-        })->paginate(3); // Ganti 10 dengan jumlah item per halaman yang diinginkan
+        })->paginate(10); // Ganti 10 dengan jumlah item per halaman yang diinginkan
 
         // Ambil semua kolom dari tabel users
         $columns = Schema::getColumnListing('users');
@@ -54,7 +41,6 @@ class UserController extends Controller
 
         return view('adminpage.user.viewUser', $data);
     }
-
 
     public function store()
     {
