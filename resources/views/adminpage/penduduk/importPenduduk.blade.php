@@ -17,10 +17,7 @@
                             <label class="block mb-3 text-base text-gray-600" for="file">Import Excel Data Penduduk</label>
                             <input class="w-full px-5 py-4 text-gray-700 bg-gray-200 rounded" id="file" name="file" type="file" value="{{ old('file') }}" aria-label="file">
                             @error('file')
-                            <div class="flex flex-row items-center mt-1">
-                                <p class="error-icon"><span>!</span></p>
-                                <p class="ml-1 text-sm font-medium text-red-500">{{ $message }}</p>
-                            </div>
+                            <x-error-validation>{{ $message }}</x-error-validation>
                             @enderror
                         </div>
                         <div class="mt-6">

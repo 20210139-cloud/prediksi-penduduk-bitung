@@ -17,40 +17,28 @@
                             <label class="block text-sm text-gray-600" for="email">Email</label>
                             <input class="w-full px-5  py-4 text-gray-700 bg-gray-200 rounded" id="email" name="email" type="text" placeholder="Your Email" value="{{ $user->email }}" aria-label="Email">
                             @error('email')
-                            <div class="flex flex-row mt-1 items-center">
-                                <p class="error-icon"><span>!</span></p>
-                                <p class="ml-1 text-sm font-medium text-red-500">{{ $message }}</p>
-                            </div>
+                            <x-error-validation>{{ $message }}</x-error-validation>
                             @enderror
                         </div>
                         <div class="inline-block mt-2 w-1/2 pr-1">
                             <label class="block text-sm text-gray-600" for="first_name">First Name</label>
                             <input class="w-full px-2 py-2 text-gray-700 bg-gray-200 rounded" id="first_name" name="first_name" type="text" placeholder="First Name" value="{{ $first_name }}" aria-label="FirstName">
                             @error('first_name')
-                            <div class="flex flex-row mt-1 items-center">
-                                <p class="error-icon"><span>!</span></p>
-                                <p class="ml-1 text-sm font-medium text-red-500">{{ $message }}</p>
-                            </div>
+                            <x-error-validation>{{ $message }}</x-error-validation>
                             @enderror
                         </div>
                         <div class="inline-block mt-2 -mx-1 pl-1 w-1/2">
                             <label class="block text-sm text-gray-600" for="last_name">Last Name</label>
                             <input class="w-full px-2 py-2 text-gray-700 bg-gray-200 rounded" id="last_name"  name="last_name" type="text" placeholder="Last Name" value="{{ $last_name }}" aria-label="LastName">
                             @error('last_name')
-                            <div class="flex flex-row mt-1 items-center">
-                                <p class="error-icon"><span>!</span></p>
-                                <p class="ml-1 text-sm font-medium text-red-500">{{ $message }}</p>
-                            </div>
+                            <x-error-validation>{{ $message }}</x-error-validation>
                             @enderror
                         </div>
                         <div class="mt-2">
                             <label class="text-sm block text-gray-600" for="password">New Password</label>
                             <input class="w-full px-2 py-2 text-gray-700 bg-gray-200 rounded" id="password" name="password" type="password" placeholder="New Password" aria-label="Password"> 
                             @error('password')
-                            <div class="flex flex-row mt-1 items-center">
-                                <p class="error-icon"><span>!</span></p>
-                                <p class="ml-1 text-sm font-medium text-red-500">{{ $message }}</p>
-                            </div>
+                            <x-error-validation>{{ $message }}</x-error-validation>
                             @enderror
                         </div>
                         <div class="mt-2">
@@ -61,10 +49,7 @@
                                 <option {{ $user->role == 'user' ? 'selected' : '' }} value="user">User</option>
                             </select>
                             @error('role')
-                            <div class="flex flex-row mt-1 items-center">
-                                <p class="error-icon"><span>!</span></p>
-                                <p class="ml-1 text-sm font-medium text-red-500">{{ $message }}</p>
-                            </div>
+                            <x-error-validation>{{ $message }}</x-error-validation>
                             @enderror
                         </div>
                         <div class="mt-6">

@@ -8,7 +8,7 @@ class EstimasiController extends Controller
 {
     public function index()
     {
-        $column = ['tahun', 'laki-laki', 'perempuan', 'total jumlah', 'created_at'];
+        $column = ['tahun', 'laki-laki', 'perempuan', 'total jumlah'];
         $data = [
             'title' => 'ESTIMASI',
             'titlePage' => 'Estimasi',
