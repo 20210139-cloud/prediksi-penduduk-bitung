@@ -8,6 +8,7 @@ use App\Http\Middleware\AllRoleMiddleware;
 use App\Http\Controllers\PendudukController;
 use App\Http\Middleware\AdminRoleMiddleware;
 use App\Http\Controllers\Auth\SesiController;
+use App\Http\Controllers\EstimasiController;
 
 // Rute untuk autentikasi (login, register, logout) tanpa middleware
 Route::get('/login', [SesiController::class, 'index'])->name('sign.in');
@@ -46,6 +47,8 @@ Route::middleware('auth')->group(function () {
     // Group untuk Admin dan User
     Route::middleware(AllRoleMiddleware::class)->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('admin.view'); // Halaman Admin Utama
+        
+        Route::get('/estimasi',[EstimasiController::class, 'index'])->name('estimasi.view'); // Halaman Estimasi
 
         // Route::get('/table', [UserController::class, 'index'])->name('user.table'); // Halaman yang bisa diakses oleh user dan admin
     });

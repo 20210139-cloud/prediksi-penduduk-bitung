@@ -9,7 +9,7 @@
             <x-sideLink href="{{ route('user.view') }}" :active="request()->is('user')"><i class="mr-3 fas fa-user"></i>User</x-sideLink>
             <x-sideLink href="{{ route('penduduk.view') }}" :active="request()->is('penduduk')"><i class="mr-3 fas fa-users"></i>Penduduk</x-sideLink>
         @endif
-        {{-- <x-sideLink href="{{ route('user.table') }}" :active="request()->is('table')"><i class="mr-3 fas fa-table"></i>Blank</x-sideLink> --}}
+        <x-sideLink href="{{ route('estimasi.view') }}" :active="request()->is('estimasi')"><i class="mr-3 fas fa-calendar"></i>Estimasi</x-sideLink>
     </nav>
     {{-- navLink end --}}
 </aside>
