@@ -42,13 +42,17 @@ Route::middleware('auth')->group(function () {
         // Route untuk import data
         Route::get('penduduk/import', [PendudukController::class, 'createByExcel'])->name('penduduk.import.view');
         Route::post('penduduk/import', [PendudukController::class, 'import'])->name('penduduk.import');
+
+        Route::get('/estimasi',[EstimasiController::class, 'index'])->name('estimasi.view'); // Halaman Estimasi
+        Route::post('/estimasi',[EstimasiController::class, 'store'])->name('estimasi.create'); // Halaman Estimasi
+        Route::get('/reset-estimasi', [EstimasiController::class, 'resetEstimasi'])->name('reset.estimasi');
     });
     
     // Group untuk Admin dan User
     Route::middleware(AllRoleMiddleware::class)->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('admin.view'); // Halaman Admin Utama
         
-        Route::get('/estimasi',[EstimasiController::class, 'index'])->name('estimasi.view'); // Halaman Estimasi
+        
 
         // Route::get('/table', [UserController::class, 'index'])->name('user.table'); // Halaman yang bisa diakses oleh user dan admin
     });
