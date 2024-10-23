@@ -7,9 +7,7 @@
     {{-- <script>
         var searchUrl = "{{ route('search') }}"; // URL untuk pencarian
     </script> --}}
-    {{-- @vite('resources/js/livesearch.js') --}}
     @vite('resources/js/script.js')
-    {{-- @vite('resources/js/search_penduduk.js') --}}
-    {{-- @vite('resources/js/total_penduduk.js') --}}
+
 </body>
 </html>
