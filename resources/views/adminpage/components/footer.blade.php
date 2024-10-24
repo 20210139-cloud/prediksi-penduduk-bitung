@@ -8,6 +8,7 @@
         var searchUrl = "{{ route('search') }}"; // URL untuk pencarian
     </script> --}}
     @vite('resources/js/script.js')
+    @vite('resources/js/estimasiSelectYear.js')
 
 </body>
 </html>

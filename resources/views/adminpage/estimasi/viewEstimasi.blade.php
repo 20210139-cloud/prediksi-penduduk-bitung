@@ -12,9 +12,13 @@
                     <label class="block text-sm text-gray-600 " for="tahun_awal">Tahun Awal</label>
                     <select class="w-full px-4 py-3 text-gray-700 bg-white rounded" name="tahun_awal" id="tahun_awal">
                         <option value="">Pilih Tahun Awal</option>
-                        <option value="2020">2020</option>
-                        <option value="2021">2021</option>
-                        <option value="2022">2022</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
                     </select>
                     @error('tahun_awal')
                     <x-error-validation>{{ $message }}</x-error-validation>
@@ -26,9 +30,6 @@
                     <label class="block text-sm text-gray-600 " for="tahun_akhir">Tahun Akhir</label>
                     <select class="w-full px-4 py-3 text-gray-700 bg-white rounded" name="tahun_akhir" id="tahun_akhir">
                         <option value="">Pilih Tahun Akhir</option>
-                        <option value="2020">2020</option>
-                        <option value="2021">2021</option>
-                        <option value="2022">2022</option>
                     </select>
                     @error('tahun_akhir')
                     <x-error-validation>{{ $message }}</x-error-validation>
@@ -45,6 +46,7 @@
                 <a href="{{ route('reset.estimasi') }}" class="text-sm sm:text-base px-5 py-[7px] font-light tracking-wider text-white bg-gray-900 rounded hover:bg-slate-700">RESET</a>
             </div>
         </form>
+
         <div class="w-full mt-10">
             <div class="flex flex-row items-center justify-end">
                 {{-- star success message --}}

@@ -8,6 +8,24 @@ use ArielMejiaDev\LarapexCharts\LarapexChart;
 
 class EstimasiController extends Controller
 {   
+    
+    public function index()
+    {
+        $data = $this->getEstimasiData(); // Ambil data estimasi
+        $chart = $this->createChart($data); // Buat chart
+        $column = ['tahun', 'laki-laki', 'perempuan', 'total jumlah'];
+        $data = [
+            'title' => 'ESTIMASI',
+            'titlePage' => 'Estimasi',
+            'titleTable' => 'Hasil Estimasi',
+            // 'addTitle' => 'Add Penduduk',
+            'columns' => $column,
+            'chart' => $chart,
+        ];
+        
+        return view('adminpage.estimasi.viewEstimasi', $data);
+    }
+
     // Method untuk mengambil data dari database
     private function getEstimasiData()
     {
@@ -35,36 +53,22 @@ class EstimasiController extends Controller
             ->setDataset([
                 [
                     'name' => 'Laki-laki',
-                    'data' => $data['laki_laki'], // Data jumlah laki-laki
+                    'data' => $data['laki_laki'],
+                    'color' => '#2563eb', // Data jumlah laki-laki
                 ],
                 [
                     'name' => 'Perempuan',
-                    'data' => $data['perempuan'], // Data jumlah perempuan
+                    'data' => $data['perempuan'],
+                    'color' => '#dc2626', // Data jumlah perempuan
                 ],
                 [
                     'name' => 'Total Penduduk',
-                    'data' => $data['jumlah_penduduk'], // Data jumlah total penduduk
+                    'data' => $data['jumlah_penduduk'],
+                    'color' => '#10b981', // Data jumlah total penduduk
                 ],
             ]);
 
         return $chart;
-    }
-    
-    public function index()
-    {
-        $data = $this->getEstimasiData(); // Ambil data estimasi
-        $chart = $this->createChart($data); // Buat chart
-        $column = ['tahun', 'laki-laki', 'perempuan', 'total jumlah'];
-        $data = [
-            'title' => 'ESTIMASI',
-            'titlePage' => 'Estimasi',
-            'titleTable' => 'Hasil Estimasi',
-            // 'addTitle' => 'Add Penduduk',
-            'columns' => $column,
-            'chart' => $chart,
-        ];
-        
-        return view('adminpage.estimasi.viewEstimasi', $data);
     }
 
     public function store(Request $request)
