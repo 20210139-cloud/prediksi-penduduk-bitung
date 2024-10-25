@@ -39,6 +39,7 @@
         <x-headerLink href="{{ route('admin.view') }}" :active="request()->is('/')"><i class="mr-3 fas fa-tachometer-alt"></i>Dashboard</x-headerLink>
         @if (auth()->user()->isAdmin())
         <x-headerLink href="{{ route('user.view') }}" :active="request()->is('user')"><i class="mr-3 fas fa-user"></i>User</x-headerLink>
+        <x-headerLink href="{{ route('penduduk.view') }}" :active="request()->is('penduduk')"><i class="mr-3 fas fa-table"></i>Dataset</x-headerLink>
         @endif
         <x-headerLink href="{{ route('estimasi.view') }}" :active="request()->is('estimasi')"><i class="mr-3 fas fa-calendar"></i>Estimasi</x-headerLink>
     </nav>
