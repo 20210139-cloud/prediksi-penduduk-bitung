@@ -12,13 +12,6 @@
                     <label class="block text-sm text-gray-600 " for="tahun_awal">Tahun Awal</label>
                     <select class="w-full px-4 py-3 text-gray-700 bg-white rounded" name="tahun_awal" id="tahun_awal">
                         <option value="">Pilih Tahun Awal</option>
-                        <option value="2024">2024</option>
-                        <option value="2025">2025</option>
-                        <option value="2026">2026</option>
-                        <option value="2027">2027</option>
-                        <option value="2028">2028</option>
-                        <option value="2029">2029</option>
-                        <option value="2030">2030</option>
                     </select>
                     @error('tahun_awal')
                     <x-error-validation>{{ $message }}</x-error-validation>
@@ -49,13 +42,15 @@
 
         <div class="w-full mt-10">
             <div class="flex flex-row items-center justify-end">
-                {{-- star success message --}}
+                {{-- star success or error message --}}
                 <x-success-message></x-success-message>
-                {{-- end success message --}}
+                <x-error-message></x-error-message>
+                {{-- end success or error message --}}
             </div>
             <h1 class="pb-6 text-lg text-black text-start">{{ $titleTable }}</h1>
             <div class="overflow-auto bg-white">
                 <table class="min-w-full leading-normal">
+
                     <thead>
                         <tr>
                             @foreach ($columns as $colum)
@@ -66,8 +61,8 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @if(session('hasil_estimasi'))
-                            @foreach(session('hasil_estimasi') as $estimasi)
+                        @if(session('hasil_estimasi.data'))
+                            @foreach(session('hasil_estimasi.data') as $estimasi)
                             <tr>
                                 <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
                                     <div class="flex items-center">
@@ -78,17 +73,17 @@
                                 </td>
                                 <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
                                     <p class="text-gray-900 whitespace-no-wrap">
-                                        {{ $estimasi['x1_laki_laki'] }}
+                                        {{ $estimasi['prediksi_laki_laki'] }}
                                     </p>
                                 </td>
                                 <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
                                     <p class="text-gray-900 whitespace-no-wrap">
-                                        {{ $estimasi['x2_perempuan'] }}
+                                        {{ $estimasi['prediksi_perempuan'] }}
                                     </p>
                                 </td>
                                 <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
                                     <p class="text-gray-900 whitespace-no-wrap">
-                                        {{ $estimasi['y_jumlah_penduduk'] }}
+                                        {{ $estimasi['prediksi_laki_laki'] + $estimasi['prediksi_perempuan'] }}
                                     </p>
                                 </td>
                             </tr>
@@ -101,15 +96,22 @@
                             </tr>
                         @endif
                     </tbody>
+                    
                 </table>
             </div>
             <hr class="my-10 border-t-2 border-gray-00">
+            {{-- Chart Bar  --}}
             <div class="w-full mt-10">
+                @if (session('hasil_estimasi.data'))
+                
                 {!! $chart->container() !!}
                 <!-- CDN untuk chart -->
                 <script src="{{ $chart->cdn() }}"></script>
                 {{ $chart->script() }}
+                
+                @endif
             </div>
+            {{-- Chart Bar  --}}
         </div>
     </main>
     {{-- main content end --}}

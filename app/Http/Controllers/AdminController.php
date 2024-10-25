@@ -49,20 +49,19 @@ class AdminController extends Controller
                 [
                     'name' => 'Laki-laki',
                     'data' => $data['laki_laki'],
-                    'color' => '#2563eb', // Data jumlah laki-laki
+                    'color' => '#7dd3fc',
                 ],
                 [
                     'name' => 'Perempuan',
                     'data' => $data['perempuan'],
-                    'color' => '#dc2626', // Data jumlah perempuan
+                    'color' => '#c4b5fd', // Data jumlah perempuan
                 ],
                 [
                     'name' => 'Total Penduduk',
                     'data' => $data['jumlah_penduduk'],
-                    'color' => '#10b981', // Data jumlah total penduduk
+                    'color' => '#5eead4', // Data jumlah total penduduk
                 ],
             ]);
-
         return $chart;
     }
 }

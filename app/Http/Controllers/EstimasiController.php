@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Penduduk;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Http;
 use ArielMejiaDev\LarapexCharts\LarapexChart;
 
 class EstimasiController extends Controller
@@ -26,21 +28,79 @@ class EstimasiController extends Controller
         return view('adminpage.estimasi.viewEstimasi', $data);
     }
 
-    // Method untuk mengambil data dari database
+    public function store(Request $request)
+    {
+        // Validasi input
+        $request->validate([
+            'tahun_awal' => 'required',
+            'tahun_akhir' => 'required',
+        ], [
+            'tahun_awal.required' => 'Tahun Awal harus dipilih!',
+            'tahun_akhir.required' => 'Tahun Akhir harus dipilih!'
+        ]);
+
+        // Persiapkan payload untuk request ke API
+        $payload = [
+            'year_prediction' => range($request->input('tahun_awal'), $request->input('tahun_akhir')),
+            "data_set" => [
+                "year" => [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023],
+                "maleData" => [94084, 96196, 97406, 99134, 100872, 103136, 104218, 106401, 114360, 115813, 115903, 115877, 116293, 116561],
+                "femaleData" => [93568, 95610, 97885, 99660, 101332, 102539, 104777, 106008, 108992, 110260, 110612, 110905, 111096, 111445]
+            ]
+        ];
+
+        // Lakukan request ke API
+        $response = Http::post('https://api-prediction-resident-production.up.railway.app/prediksi', $payload);
+
+        if ($response->successful()) {
+            $hasilEstimasi = $response->json(); // Dapatkan hasil dari response API
+            // dd($hasilEstimasi);
+            
+            // Simpan hasil estimasi ke session
+            session()->put('hasil_estimasi', $hasilEstimasi);
+
+            // Redirect ke halaman sebelumnya dengan pesan sukses
+            return redirect()->back()->with('success', 'Estimasi Berhasil dilakukan');
+        }
+
+        return redirect()->back()->with('error', 'Prediksi Estimasi gagal dilakukan');
+    }
+
+
+    public function resetEstimasi()
+    {
+        // Hapus session hasil estimasi
+        session()->forget('hasil_estimasi');
+
+        // Redirect kembali ke halaman form
+        return redirect()->back();
+    }
+
+
     private function getEstimasiData()
     {
-        $estimasi = Penduduk::all();
+        // Cek apakah ada hasil estimasi di session
+        if (session()->has('hasil_estimasi.data')) {
+            $estimasi = collect(session('hasil_estimasi.data')); // Ambil data dari session dengan benar
+        } else {
+            // Jika tidak ada estimasi di session, ambil dari database
+            $estimasi = Penduduk::all();
+        }
 
-        // Ekstraksi data untuk chart
+        // Ekstraksi data untuk chart sesuai dengan struktur dari API response
         $data = [
             'tahun' => $estimasi->pluck('tahun')->toArray(),
-            'laki_laki' => $estimasi->pluck('x1_laki_laki')->toArray(),
-            'perempuan' => $estimasi->pluck('x2_perempuan')->toArray(),
-            'jumlah_penduduk' => $estimasi->pluck('y_jumlah_penduduk')->toArray(),
+            'laki_laki' => $estimasi->pluck('prediksi_laki_laki')->toArray(),
+            'perempuan' => $estimasi->pluck('prediksi_perempuan')->toArray(),
+            // Jika Anda ingin menghitung jumlah total laki-laki dan perempuan
+            'jumlah_penduduk' => $estimasi->map(function ($item) {
+                return $item['prediksi_laki_laki'] + $item['prediksi_perempuan'];
+            })->toArray(),
         ];
 
         return $data;
     }
+
 
     // Method untuk membuat chart menggunakan LarapexChart
     private function createChart($data)
@@ -54,55 +114,21 @@ class EstimasiController extends Controller
                 [
                     'name' => 'Laki-laki',
                     'data' => $data['laki_laki'],
-                    'color' => '#2563eb', // Data jumlah laki-laki
+                    'color' => '#7dd3fc',
                 ],
                 [
                     'name' => 'Perempuan',
                     'data' => $data['perempuan'],
-                    'color' => '#dc2626', // Data jumlah perempuan
+                    'color' => '#c4b5fd', // Data jumlah perempuan
                 ],
                 [
                     'name' => 'Total Penduduk',
                     'data' => $data['jumlah_penduduk'],
-                    'color' => '#10b981', // Data jumlah total penduduk
+                    'color' => '#5eead4', // Data jumlah total penduduk
                 ],
             ]);
 
         return $chart;
     }
 
-    public function store(Request $request)
-    {
-        // Validasi input
-        $request->validate([
-            'tahun_awal' => 'required',
-            'tahun_akhir' => 'required',
-        ],[
-            'tahun_awal.required' => 'Tahun Awal harus dipilih!',
-            'tahun_akhir.required' => 'Tahun Akhir harus dipilih!'
-        ]);
-
-        // Contoh hasil estimasi yang dimasukkan ke dalam session sebagai array
-        $hasilEstimasi = [
-            ['tahun' => 2020, 'x1_laki_laki' => 500, 'x2_perempuan' => 450, 'y_jumlah_penduduk' => 950],
-            ['tahun' => 2021, 'x1_laki_laki' => 520, 'x2_perempuan' => 480, 'y_jumlah_penduduk' => 1000],
-            // Tambahkan data lainnya sesuai hasil estimasi
-        ];
-
-        // Simpan hasil estimasi ke session
-        session()->put('hasil_estimasi', $hasilEstimasi);
-
-        // Kembalikan ke halaman sebelumnya dengan flash message jika diperlukan
-        return redirect()->back()->with('success', 'success estimasi');
-    }
-
-
-    public function resetEstimasi()
-    {
-        // Hapus session hasil estimasi
-        session()->forget('hasil_estimasi');
-
-        // Redirect kembali ke halaman form
-        return redirect()->back();
-    }
 }
