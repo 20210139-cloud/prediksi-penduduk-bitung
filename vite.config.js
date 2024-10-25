@@ -9,6 +9,7 @@ export default defineConfig({
                 "resources/css/style.css",
                 "resources/js/app.js",
                 "resources/js/script.js",
+                "resources/js/estimasiSelectYear.js",
             ],
             refresh: true,
         }),

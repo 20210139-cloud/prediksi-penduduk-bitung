@@ -1,6 +1,6 @@
 <aside class="relative hidden w-64 h-screen shadow-xl bg-sidebar sm:block">
     <div class="flex justify-center p-4">
-        <span class="text-xl font-semibold text-white">LOGO</span>
+        <span class="text-xl font-semibold text-white">Prediksi Penduduk</span>
     </div>
     {{-- navLink star --}}
     <nav class="pt-1 text-base font-semibold text-white">
