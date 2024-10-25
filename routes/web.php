@@ -18,7 +18,7 @@ Route::post('/register', [SesiController::class, 'create'])->name('register');
 Route::get('/logout', [SesiController::class, 'logout'])->name('sign.out');
 
 Route::middleware('auth')->group(function () {
-    
+
     // Group untuk Admin
     Route::middleware(AdminRoleMiddleware::class)->group(function () {
         // User
@@ -28,10 +28,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/edit-user/{id}', [UserController::class, 'edit'])->name('user.edit');
         Route::post('/edit-user/{id}', [UserController::class, 'update'])->name('user.update');
         Route::get('/delete/{id}', [UserController::class, 'destroy'])->name('delete.user');
-        
+
         // Penduduk
         Route::get('/penduduk', [PendudukController::class, 'index'])->name('penduduk.view'); // Halaman Penduduk
-        
+
         Route::get('penduduk/add', [PendudukController::class, 'store'])->name('penduduk.store');
         Route::post('penduduk/add', [PendudukController::class, 'create'])->name('penduduk.create');
         Route::get('penduduk/edit/{id}', [PendudukController::class, 'edit'])->name('penduduk.edit');
@@ -43,18 +43,17 @@ Route::middleware('auth')->group(function () {
         Route::get('penduduk/import', [PendudukController::class, 'createByExcel'])->name('penduduk.import.view');
         Route::post('penduduk/import', [PendudukController::class, 'import'])->name('penduduk.import');
 
-        Route::get('/estimasi',[EstimasiController::class, 'index'])->name('estimasi.view'); // Halaman Estimasi
-        Route::post('/estimasi',[EstimasiController::class, 'store'])->name('estimasi.create'); // Halaman Estimasi
+        Route::get('/estimasi', [EstimasiController::class, 'index'])->name('estimasi.view'); // Halaman Estimasi
+        Route::post('/estimasi', [EstimasiController::class, 'store'])->name('estimasi.create'); // Halaman Estimasi
         Route::get('/reset-estimasi', [EstimasiController::class, 'resetEstimasi'])->name('reset.estimasi');
     });
-    
+
     // Group untuk Admin dan User
     Route::middleware(AllRoleMiddleware::class)->group(function () {
         Route::get('/', [AdminController::class, 'index'])->name('admin.view'); // Halaman Admin Utama
-        
-        
+
+
 
         // Route::get('/table', [UserController::class, 'index'])->name('user.table'); // Halaman yang bisa diakses oleh user dan admin
     });
-
 });
