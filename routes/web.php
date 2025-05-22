@@ -9,6 +9,7 @@ use App\Http\Controllers\PendudukController;
 use App\Http\Middleware\AdminRoleMiddleware;
 use App\Http\Controllers\Auth\SesiController;
 use App\Http\Controllers\EstimasiController;
+use App\Http\Controllers\StudyController;
 
 // Rute untuk autentikasi (login, register, logout) tanpa middleware
 Route::get('/login', [SesiController::class, 'index'])->name('sign.in');
@@ -43,9 +44,12 @@ Route::middleware('auth')->group(function () {
         Route::get('penduduk/import', [PendudukController::class, 'createByExcel'])->name('penduduk.import.view');
         Route::post('penduduk/import', [PendudukController::class, 'import'])->name('penduduk.import');
 
-        Route::get('/estimasi', [EstimasiController::class, 'index'])->name('estimasi.view'); // Halaman Estimasi
+        // Route::get('/estimasi', [EstimasiController::class, 'index'])->name('estimasi.view'); // Halaman Estimasi
         Route::post('/estimasi', [EstimasiController::class, 'store'])->name('estimasi.create'); // Halaman Estimasi
         Route::get('/reset-estimasi', [EstimasiController::class, 'resetEstimasi'])->name('reset.estimasi');
+
+        // route study
+        Route::get('/study', [StudyController::class, 'index'])->name('study.view'); // Halaman Estimasi 
     });
 
     // Group untuk Admin dan User

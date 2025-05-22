@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Http;
 use ArielMejiaDev\LarapexCharts\LarapexChart;
 
 class EstimasiController extends Controller
-{   
-    
+{
+
     public function index()
     {
         $data = $this->getEstimasiData(); // Ambil data estimasi
@@ -24,7 +24,7 @@ class EstimasiController extends Controller
             'columns' => $column,
             'chart' => $chart,
         ];
-        
+
         return view('adminpage.estimasi.viewEstimasi', $data);
     }
 
@@ -49,13 +49,20 @@ class EstimasiController extends Controller
             ]
         ];
 
-        // Lakukan request ke API
-        $response = Http::post('https://api-prediction-resident-production.up.railway.app/prediksi', $payload);
+        $url = env("URL_API") . "/prediksi";
 
+        // dd($url);
+        // Lakukan request ke API
+        $response = Http::withHeaders([
+            'Accept' => 'application/json',
+            'Content-Type' => 'application/json',
+        ])->post($url, $payload);
+
+        // dd($response);
         if ($response->successful()) {
             $hasilEstimasi = $response->json(); // Dapatkan hasil dari response API
             // dd($hasilEstimasi);
-            
+
             // Simpan hasil estimasi ke session
             session()->put('hasil_estimasi', $hasilEstimasi);
 
@@ -86,6 +93,7 @@ class EstimasiController extends Controller
             // Jika tidak ada estimasi di session, ambil dari database
             $estimasi = Penduduk::all();
         }
+        $estimasi = Penduduk::all();
 
         // Ekstraksi data untuk chart sesuai dengan struktur dari API response
         $data = [
@@ -130,5 +138,4 @@ class EstimasiController extends Controller
 
         return $chart;
     }
-
 }

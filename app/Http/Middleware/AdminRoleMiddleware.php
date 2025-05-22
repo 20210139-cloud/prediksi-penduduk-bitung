@@ -15,7 +15,7 @@ class AdminRoleMiddleware
      */
     public function handle($request, Closure $next)
     {
-        if($request->user()->isAdmin()){
+        if ($request->user()->isAdmin()) {
             return $next($request); // Jika sesuai, lanjutkan request
         }
         abort(404, 'PAGE NOT FOUND');

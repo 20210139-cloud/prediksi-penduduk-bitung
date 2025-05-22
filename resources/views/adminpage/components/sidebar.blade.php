@@ -17,6 +17,8 @@
         @endif
         <x-sideLink href="{{ route('estimasi.view') }}" :active="request()->is('estimasi')"><i class="fas fa-calendar"></i><span
                 class="ml-3">Estimasi</span></x-sideLink>
+        {{-- <x-sideLink href="{{ route('study.view') }}" :active="request()->is('estimasi')"><i class="fas fa-calendar"></i><span
+                class="ml-3">Study</span></x-sideLink> --}}
 
     </nav>
     {{-- navLink end --}}
