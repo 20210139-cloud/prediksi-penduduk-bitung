@@ -93,7 +93,6 @@ class EstimasiController extends Controller
             // Jika tidak ada estimasi di session, ambil dari database
             $estimasi = Penduduk::all();
         }
-        $estimasi = Penduduk::all();
 
         // Ekstraksi data untuk chart sesuai dengan struktur dari API response
         $data = [
