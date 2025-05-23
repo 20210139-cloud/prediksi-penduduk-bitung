@@ -14,7 +14,7 @@
                         <option value="">Pilih Tahun Awal</option>
                     </select>
                     @error('tahun_awal')
-                    <x-error-validation>{{ $message }}</x-error-validation>
+                        <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
                 </div>
 
@@ -25,18 +25,21 @@
                         <option value="">Pilih Tahun Akhir</option>
                     </select>
                     @error('tahun_akhir')
-                    <x-error-validation>{{ $message }}</x-error-validation>
+                        <x-error-validation>{{ $message }}</x-error-validation>
                     @enderror
                 </div>
             </div>
 
             {{-- Button Submit --}}
             <div class="inline-block mt-6 mr-6">
-                <button class="px-4 py-1 text-sm font-light tracking-wider text-white bg-gray-900 rounded sm:text-base hover:bg-slate-700" type="submit">ESTIMASI</button>
+                <button
+                    class="px-4 py-1 text-sm font-light tracking-wider text-white bg-gray-900 rounded sm:text-base hover:bg-slate-700"
+                    type="submit">PREDIKSI</button>
             </div>
             {{-- Button Reset --}}
             <div class="inline-block mt-6">
-                <a href="{{ route('reset.estimasi') }}" class="text-sm sm:text-base px-5 py-[7px] font-light tracking-wider text-white bg-gray-900 rounded hover:bg-slate-700">RESET</a>
+                <a href="{{ route('reset.estimasi') }}"
+                    class="text-sm sm:text-base px-5 py-[7px] font-light tracking-wider text-white bg-gray-900 rounded hover:bg-slate-700">RESET</a>
             </div>
         </form>
 
@@ -54,61 +57,61 @@
                     <thead>
                         <tr>
                             @foreach ($columns as $colum)
-                            <th class="px-5 py-3 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase bg-gray-100 border-b-2 border-gray-200">
-                                {{ $colum }}
-                            </th>
+                                <th
+                                    class="px-5 py-3 text-xs font-semibold tracking-wider text-left text-gray-600 uppercase bg-gray-100 border-b-2 border-gray-200">
+                                    {{ $colum }}
+                                </th>
                             @endforeach
                         </tr>
                     </thead>
                     <tbody>
-                        @if(session('hasil_estimasi.data'))
-                            @foreach(session('hasil_estimasi.data') as $estimasi)
-                            <tr>
-                                <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
-                                    <div class="flex items-center">
+                        @if (session('hasil_estimasi.data'))
+                            @foreach (session('hasil_estimasi.data') as $estimasi)
+                                <tr>
+                                    <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
+                                        <div class="flex items-center">
+                                            <p class="text-gray-900 whitespace-no-wrap">
+                                                {{ $estimasi['tahun'] }}
+                                            </p>
+                                        </div>
+                                    </td>
+                                    <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
                                         <p class="text-gray-900 whitespace-no-wrap">
-                                            {{ $estimasi['tahun'] }}
+                                            {{ $estimasi['prediksi_laki_laki'] }}
                                         </p>
-                                    </div>
-                                </td>
-                                <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
-                                    <p class="text-gray-900 whitespace-no-wrap">
-                                        {{ $estimasi['prediksi_laki_laki'] }}
-                                    </p>
-                                </td>
-                                <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
-                                    <p class="text-gray-900 whitespace-no-wrap">
-                                        {{ $estimasi['prediksi_perempuan'] }}
-                                    </p>
-                                </td>
-                                <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
-                                    <p class="text-gray-900 whitespace-no-wrap">
-                                        {{ $estimasi['prediksi_laki_laki'] + $estimasi['prediksi_perempuan'] }}
-                                    </p>
-                                </td>
-                            </tr>
+                                    </td>
+                                    <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
+                                        <p class="text-gray-900 whitespace-no-wrap">
+                                            {{ $estimasi['prediksi_perempuan'] }}
+                                        </p>
+                                    </td>
+                                    <td class="px-5 py-5 text-sm bg-white border-b border-gray-200">
+                                        <p class="text-gray-900 whitespace-no-wrap">
+                                            {{ $estimasi['prediksi_laki_laki'] + $estimasi['prediksi_perempuan'] }}
+                                        </p>
+                                    </td>
+                                </tr>
                             @endforeach
                         @else
                             <tr>
-                                <td colspan="4" class="px-5 py-5 text-sm text-center bg-white border-b border-gray-200">
+                                <td colspan="4"
+                                    class="px-5 py-5 text-sm text-center bg-white border-b border-gray-200">
                                     Tidak ada hasil estimasi yang tersedia.
                                 </td>
                             </tr>
                         @endif
                     </tbody>
-                    
+
                 </table>
             </div>
             <hr class="my-10 border-t-2 border-gray-00">
             {{-- Chart Bar  --}}
             <div class="w-full mt-10">
                 @if (session('hasil_estimasi.data'))
-                
-                {!! $chart->container() !!}
-                <!-- CDN untuk chart -->
-                <script src="{{ $chart->cdn() }}"></script>
-                {{ $chart->script() }}
-                
+                    {!! $chart->container() !!}
+                    <!-- CDN untuk chart -->
+                    <script src="{{ $chart->cdn() }}"></script>
+                    {{ $chart->script() }}
                 @endif
             </div>
             {{-- Chart Bar  --}}

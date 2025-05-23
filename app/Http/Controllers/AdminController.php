@@ -43,7 +43,7 @@ class AdminController extends Controller
         $chart = (new LarapexChart)
             ->barChart() // Jenis chart (bar)
             ->setTitle('Perkembangan Penduduk')
-            ->setSubtitle('Estimasi Laki-laki, Perempuan, dan Total Penduduk')
+            ->setSubtitle('Prediksi Laki-laki, Perempuan, dan Total Penduduk')
             ->setXAxis($data['tahun']) // Set X-Axis dengan data tahun
             ->setDataset([
                 [
