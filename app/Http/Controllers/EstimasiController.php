@@ -17,9 +17,9 @@ class EstimasiController extends Controller
         $chart = $this->createChart($data); // Buat chart
         $column = ['tahun', 'laki-laki', 'perempuan', 'total jumlah'];
         $data = [
-            'title' => 'ESTIMASI',
-            'titlePage' => 'Estimasi',
-            'titleTable' => 'Hasil Estimasi',
+            'title' => 'PREDIKSI',
+            'titlePage' => 'Prediksi',
+            'titleTable' => 'Hasil Prediksi',
             // 'addTitle' => 'Add Penduduk',
             'columns' => $column,
             'chart' => $chart,
@@ -67,10 +67,10 @@ class EstimasiController extends Controller
             session()->put('hasil_estimasi', $hasilEstimasi);
 
             // Redirect ke halaman sebelumnya dengan pesan sukses
-            return redirect()->back()->with('success', 'Estimasi Berhasil dilakukan');
+            return redirect()->back()->with('success', 'Prediksi Berhasil dilakukan');
         }
 
-        return redirect()->back()->with('error', 'Prediksi Estimasi gagal dilakukan');
+        return redirect()->back()->with('error', 'Prediksi gagal dilakukan');
     }
 
 

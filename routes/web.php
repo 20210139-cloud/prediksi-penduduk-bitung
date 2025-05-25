@@ -44,9 +44,9 @@ Route::middleware('auth')->group(function () {
         Route::get('penduduk/import', [PendudukController::class, 'createByExcel'])->name('penduduk.import.view');
         Route::post('penduduk/import', [PendudukController::class, 'import'])->name('penduduk.import');
 
-        // Route::get('/estimasi', [EstimasiController::class, 'index'])->name('estimasi.view'); // Halaman Estimasi
-        Route::post('/estimasi', [EstimasiController::class, 'store'])->name('estimasi.create'); // Halaman Estimasi
-        Route::get('/reset-estimasi', [EstimasiController::class, 'resetEstimasi'])->name('reset.estimasi');
+        Route::get('/prediksi', [EstimasiController::class, 'index'])->name('estimasi.view'); // Halaman Estimasi
+        Route::post('/prediksi', [EstimasiController::class, 'store'])->name('estimasi.create'); // Halaman Estimasi
+        Route::get('/reset-prediksi', [EstimasiController::class, 'resetEstimasi'])->name('reset.estimasi');
 
         // route study
         Route::get('/study', [StudyController::class, 'index'])->name('study.view'); // Halaman Estimasi 
